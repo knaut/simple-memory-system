@@ -1,4 +1,4 @@
-# memory-system: a durable, on-disk working record for coding agents
+# simple-memory-system: a durable, on-disk working record for coding agents
 
 An agent's context ends with the session. This gives a project a memory that doesn't: four
 Markdown files in a `.memory/` folder at the project root. They hold what is waiting, what is
@@ -27,7 +27,7 @@ script has a `--check` mode that validates and writes nothing.
 ## What's in this folder
 
 ```
-memory-system/
+simple-memory-system/
 ├── README.md                          this file
 ├── template/
 │   └── .memory/                       copy this into your project root
@@ -66,15 +66,15 @@ folder lives):
 
 ```sh
 # 1. the record and its tooling
-cp -R /path/to/memory-system/template/.memory ./.memory
+cp -R /path/to/simple-memory-system/template/.memory ./.memory
 
 # 2. the skill, for this project only ...
 mkdir -p .claude/skills
-cp -R /path/to/memory-system/skill/working-record .claude/skills/
+cp -R /path/to/simple-memory-system/skill/working-record .claude/skills/
 
 #    ... or for every project on this machine
 mkdir -p ~/.claude/skills
-cp -R /path/to/memory-system/skill/working-record ~/.claude/skills/
+cp -R /path/to/simple-memory-system/skill/working-record ~/.claude/skills/
 ```
 
 If `.memory/` already exists in the project, don't overwrite it. Merge by hand, or choose
