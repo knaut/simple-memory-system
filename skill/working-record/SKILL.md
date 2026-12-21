@@ -1,18 +1,18 @@
 ---
 name: working-record
 description: >
-  The .memory working record: a project's durable task memory on disk (BACKLOG, ACTIVE, DONE and RULINGS Markdown files in .memory/ at the project root), its item and ruling formats, how tasks flow between the files, and the scripts in .memory/TOOLING/ that are the only way to change it.
+  The .memory working record: a project's durable task memory on disk (BACKLOG, ACTIVE, DONE and RULINGS Markdown files in .memory/ at the project root), its item and ruling formats, how tasks flow between the files, and the scripts in .memory/tools/ that are the only way to change it.
   Fire when: you open or close a session in a project that has a .memory/ folder; you add, start, set aside, cancel or finish a task; you need a ruling from the user; or you record a ruling the user has made in their own words.
-  Do not fire: for the project's own source, docs or other files; for folders in .memory/ other than the four record files and TOOLING/; or to write a ruling the user has not made.
+  Do not fire: for the project's own source, docs or other files; for folders in .memory/ other than the four record files and tools/; or to write a ruling the user has not made.
 ---
 
 # The .memory working record
 
 A project's durable memory between sessions: what is waiting, what is in hand, what is done,
 and what the user has ruled. It lives in four Markdown files in `.memory/` at the project
-root, and only the scripts in `.memory/TOOLING/` change them.
+root, and only the scripts in `.memory/tools/` change them.
 
-**Arbiter:** the scripts in `.memory/TOOLING/` and their manual, `.memory/TOOLING/WORKFLOWS.md`,
+**Arbiter:** the scripts in `.memory/tools/` and their manual, `.memory/tools/WORKFLOWS.md`,
 govern how the record is changed. Where this skill, or the header of one of the four files,
 differs from the workflows, the workflows win. Where the workflows say nothing, the headers
 describe the pattern. A ruling in `.memory/RULINGS.md` overrides all of these. This file
@@ -22,7 +22,7 @@ restates the pattern and points at the scripts so you can act on it. It is not t
 
 - `.memory/` at the project root holds the record: `BACKLOG.md`, `ACTIVE.md`, `DONE.md`,
   `RULINGS.md`.
-- `.memory/TOOLING/` holds the scripts that change the record and their manual, `WORKFLOWS.md`.
+- `.memory/tools/` holds the scripts that change the record and their manual, `WORKFLOWS.md`.
   Changing a script or the manual changes how the record is kept, so do it only when the
   user asks.
 - The user may make other folders in `.memory/` (specs, archives, reports). They aren't part
@@ -104,7 +104,7 @@ BACKLOG -> ACTIVE (work starts) -> DONE (finished, or cancelled)
 
 ## The scripts
 
-`.memory/TOOLING/WORKFLOWS.md` is their manual: read the case before you run one. In brief:
+`.memory/tools/WORKFLOWS.md` is their manual: read the case before you run one. In brief:
 
 | Event | Script | WORKFLOWS |
 | --- | --- | --- |
@@ -117,13 +117,13 @@ BACKLOG -> ACTIVE (work starts) -> DONE (finished, or cancelled)
 | add a finished item straight to DONE | `append_done.py < item` | case 7 |
 | record a ruling | `append_ruling.py < ruling` | case 8 |
 
-- Run each as `python3 -I .memory/TOOLING/<script>.py`, from the project root.
+- Run each as `python3 -I .memory/tools/<script>.py`, from the project root.
 - Run it with `--check` first: it validates, prints what it would write, and writes nothing.
 - An item or ruling goes on stdin, exactly as written. A heredoc with a quoted delimiter
   keeps quotes and special characters literal:
 
 ```sh
-python3 -I .memory/TOOLING/append_backlog.py --check <<'ITEM'
+python3 -I .memory/tools/append_backlog.py --check <<'ITEM'
 ## 2026-01-12: Write the migration guide for v2
 - Cover the config rename and the removed flags.
 ITEM
@@ -170,7 +170,7 @@ user and are never yours to edit.
   It is dated, named by the user, in their words, and carries the supersedes line if it
   replaces an earlier ruling. Once written, it is never edited. If it isn't clear that
   something they said is meant as a ruling, ask them.
-- **Open a session:** read the four files, headers first, and `.memory/TOOLING/WORKFLOWS.md`.
+- **Open a session:** read the four files, headers first, and `.memory/tools/WORKFLOWS.md`.
 - **Close a session:** `ACTIVE.md` describes where the task in hand stands. Every add,
   start, set-aside, cancel and finish is already recorded, because each was recorded in
   its own turn. Lengths are checked.

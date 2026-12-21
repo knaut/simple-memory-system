@@ -35,7 +35,7 @@ memory-system/
 │       ├── ACTIVE.md                  the task in hand, kept current
 │       ├── DONE.md                    finished or cancelled tasks (append-only)
 │       ├── RULINGS.md                 the human's final decisions (append-only)
-│       └── TOOLING/
+│       └── tools/
 │           ├── WORKFLOWS.md           the scripts' manual, case by case
 │           ├── append_backlog.py      add a task
 │           ├── append_active.py       add a task straight to ACTIVE
@@ -88,7 +88,7 @@ another location (see "Customizing").
    ## Working record
    This project keeps its durable task memory in `.memory/` (BACKLOG, ACTIVE, DONE, RULINGS).
    At the start of every session, load the `working-record` skill and read the four
-   files. Change them only through the scripts in `.memory/TOOLING/`; never edit them by hand
+   files. Change them only through the scripts in `.memory/tools/`; never edit them by hand
    without asking me first.
    ```
 
@@ -99,7 +99,7 @@ another location (see "Customizing").
 5. **Check the install:**
 
 ```sh
-python3 -I .memory/TOOLING/append_backlog.py --check <<'ITEM'
+python3 -I .memory/tools/append_backlog.py --check <<'ITEM'
 ## 2026-01-12: Try the memory system
 - A dry run; nothing is written.
 ITEM
@@ -156,7 +156,7 @@ capitals joined with hyphens, so it can be referred to unambiguously. Lines star
 
 ### The scripts
 
-Run them from the project root as `python3 -I .memory/TOOLING/<script>.py`. Each one finds the
+Run them from the project root as `python3 -I .memory/tools/<script>.py`. Each one finds the
 record files relative to its own location. `-I` runs Python in isolated mode, so nothing in
 the current directory can shadow the standard library.
 
@@ -182,7 +182,7 @@ the current directory can shadow the standard library.
 - A move keeps the item's date. A set-aside or cancel re-dates it to that day (local clock,
   or `--date`). A cancel also appends ` [cancelled]` to the headline.
 
-`.memory/TOOLING/WORKFLOWS.md` covers each case in detail, including what each script refuses.
+`.memory/tools/WORKFLOWS.md` covers each case in detail, including what each script refuses.
 
 ### What has no script
 
@@ -199,7 +199,7 @@ the top of each file belong to the human.
 ## Using it without the skill
 
 You don't need the skill. A human can run the scripts directly. Any other agent can be
-pointed at `.memory/TOOLING/WORKFLOWS.md` and the file headers, which together describe the
+pointed at `.memory/tools/WORKFLOWS.md` and the file headers, which together describe the
 whole pattern. The skill adds the judgment: when to record what, when to stop and ask, and how
 to treat rulings.
 
@@ -213,7 +213,7 @@ to treat rulings.
 - **A second ruling ledger** (say, product decisions kept apart from engineering ones): copy
   `append_ruling.py` and change the constants block at its top: `NAME`, `LEDGER` (the
   file), and `HEADER_START` (`None` if that file has no header).
-- **Another location:** the scripts expect the four files in the folder above `TOOLING/`.
+- **Another location:** the scripts expect the four files in the folder above `tools/`.
   If you rename `.memory/`, also update the paths in the headers, `WORKFLOWS.md` and the skill.
 - **Your own folders** (specs, reports, archives) can live in `.memory/` alongside the record.
   The skill tells the agent not to write in them.

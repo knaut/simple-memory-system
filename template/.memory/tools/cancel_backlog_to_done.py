@@ -2,7 +2,7 @@
 """Cancel one item, by line numbers: move it from .memory/BACKLOG.md to the end of .memory/DONE.md,
 with " [cancelled]" added to its headline.
 
-    python3 -I .memory/TOOLING/cancel_backlog_to_done.py [--check] [--date YYYY-MM-DD] START END
+    python3 -I .memory/tools/cancel_backlog_to_done.py [--check] [--date YYYY-MM-DD] START END
 
 START and END are the 1-based line numbers of the item in BACKLOG.md: its
 "## YYYY-MM-DD: headline" line and its last description line. Two changes are

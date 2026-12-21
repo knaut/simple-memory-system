@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Move one item, by line numbers, from .memory/BACKLOG.md to the end of .memory/ACTIVE.md.
 
-    python3 -I .memory/TOOLING/move_backlog_to_active.py [--check] START END
+    python3 -I .memory/tools/move_backlog_to_active.py [--check] START END
 
 START and END are the 1-based line numbers of the item in BACKLOG.md: its
 "## YYYY-MM-DD: headline" line and its last description line. The item moves as

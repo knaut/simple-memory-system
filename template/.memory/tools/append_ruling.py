@@ -5,7 +5,7 @@ RULINGS.md is append-only: a ruling is never edited or removed. This script
 adds one at the end and does nothing else: it opens the file in append mode and
 never truncates or rewrites it. Usage:
 
-    python3 -I .memory/TOOLING/append_ruling.py [--check] [--ledger PATH] < ruling.md
+    python3 -I .memory/tools/append_ruling.py [--check] [--ledger PATH] < ruling.md
 
 The ruling comes on stdin, as it is written:
 

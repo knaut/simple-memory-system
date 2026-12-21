@@ -19,11 +19,11 @@ if the user seems to be asking you to, ask the user first.**
 
 ### Running
 
-- Run from the project root: `python3 -I .memory/TOOLING/<script>.py [--check] ...`
+- Run from the project root: `python3 -I .memory/tools/<script>.py [--check] ...`
 - `--check` validates everything, writes nothing, and prints what it would do.
 - A refusal exits 1, prints the reason on stderr, and writes nothing.
 - Success exits 0 and prints one line naming what was written.
-- Each script finds the record files relative to itself (`.memory/TOOLING/..`), so it works from
+- Each script finds the record files relative to itself (`.memory/tools/..`), so it works from
   any working directory.
 
 ### Item input (the `append_*` scripts)
@@ -64,7 +64,7 @@ A failure partway leaves the item in both files, never in neither.
 ### Example: adding a task
 
 ```sh
-python3 -I .memory/TOOLING/append_backlog.py --check <<'ITEM'
+python3 -I .memory/tools/append_backlog.py --check <<'ITEM'
 ## 2026-01-12: Write the migration guide for v2
 - Cover the config rename and the removed flags.
 ITEM
@@ -156,7 +156,7 @@ A decision the user has made goes into `.memory/RULINGS.md`.
 Example:
 
 ```sh
-python3 -I .memory/TOOLING/append_ruling.py --check <<'RULING'
+python3 -I .memory/tools/append_ruling.py --check <<'RULING'
 ## 2026-01-12: ANONYMOUS-CLIENTS-SHARE-ONE-BUCKET
 > Keyless clients share a single bucket; don't give them their own.
 - Supersedes: ANONYMOUS-CLIENTS-UNLIMITED
