@@ -1,3 +1,9 @@
+**This project grew out of my [https://smallinvisibletext.substack.com/p/bruno-an-ai-agent-based-on-a-mnemonic](Bruno agent project) (link to substack blog post), which constructs memory wheels from any text-based source, in the style of mnemonic techniques from the 16th century.**
+
+**This "simple memory system" is the deterministic on-disk memory system I used to manage the project. It includes the workflow, which is a simplified Kanban-style, with Python scripts and a Claude Code skill. It is designed to be a drop-in solution for any agent-driven project which deserves a memory system.**
+
+**I encourage you to [https://smallinvisibletext.substack.com/p/bruno-an-ai-agent-based-on-a-mnemonic](read the blog post) to understand the broader context of this project, and why it became necessary.** Enjoy!
+
 # simple-memory-system: a durable, on-disk working record for coding agents
 
 An agent's context ends with the session. This gives a project a memory that doesn't: four
